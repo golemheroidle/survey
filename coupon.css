@@ -10,6 +10,11 @@ body {
   min-height: 100vh;
   background: radial-gradient(ellipse at 50% 0, #5b3aa0 0, #2e1b5c 45%, #170d33 100%);
   box-shadow: 0 0 60px rgba(0, 0, 0, .5);
+  /* Content 的備援樣式會先把頁面藏起來（最多 3 秒）；這份樣式載入後改成快速淡入，避免看到版面跳動 */
+  animation: coupon-in .25s ease-out;
+}
+@keyframes coupon-in {
+  from { opacity: 0; }
 }
 
 /* 標題列 */

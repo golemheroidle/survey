@@ -106,9 +106,9 @@ input,
   box-shadow: inset 0 2px 4px rgba(58, 31, 92, .06);
   transition: border-color .2s ease-out, box-shadow .2s ease-out;
 }
+/* 提示字預設是韓文，要等 BACKND 翻譯才變英文；上方已有標籤，提示字直接隱藏避免閃出韓文 */
 .input_wrap > input::placeholder {
-  color: #9c8bb0;
-  font-weight: 500;
+  color: transparent;
 }
 .input_wrap > input:focus {
   border-color: var(--gold-2);
@@ -129,9 +129,14 @@ input,
   cursor: pointer;
   transition: transform .12s ease-out, box-shadow .12s ease-out, filter .2s ease-out;
 }
+/* 按鈕原文預設是韓文「확인」，翻譯前會閃一下：隱藏原文，固定顯示 Confirm */
 .policy_container button {
   height: 58px;
   margin-top: 22px;
+  font-size: 0 !important;
+}
+.policy_container button::after {
+  content: "Confirm";
   font-size: 23px;
 }
 .policy_container button:hover,

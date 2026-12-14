@@ -20,10 +20,16 @@ header {
 }
 h1 {
   font-size: 0 !important;
-  padding: 12px 0 !important;
+  line-height: 0;
+  height: 52px;
+  padding: 0 !important;
+  overflow: hidden;
 }
 h1::after {
   content: "GOLEM HERO COUPON";
+  display: block;
+  height: 52px;
+  line-height: 52px;
   font: 800 23px 'Baloo 2', Pretendard, sans-serif;
   letter-spacing: 1px;
   color: #ffd45c;
@@ -37,6 +43,8 @@ h1::after {
 .top_img img {
   display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 300; /* 先保留圖片高度，避免載入時版面跳動（換圖尺寸要改） */
   border-radius: 16px;
   border: 0;
   box-shadow: 0 12px 28px rgba(0, 0, 0, .5);
@@ -108,12 +116,15 @@ input,
   margin: 0;
   color: #5a4870;
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 26px;
 }
 
 /* 下方圖 */
 .extra_img img {
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 300;
   margin: 20px auto 0;
   border-radius: 14px;
 }

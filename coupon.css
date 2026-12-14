@@ -1,20 +1,34 @@
-/* Golem Hero 網頁序號兌換頁樣式（BACKND coupon.html 透過 Content 的 @import 引用） */
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap');
+/* Golem Hero 網頁序號兌換頁樣式（BACKND coupon.html 透過 Content 的 @import 引用）
+   方向：ui-ux-pro-max 建議的 Claymorphism（休閒遊戲：圓潤、柔和立體、按下回饋），配色沿用遊戲的紫＋金 */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700&display=swap');
+
+:root {
+  --ink: #3a1f5c;          /* 主要文字 */
+  --ink-soft: #5a4870;     /* 說明文字（米白底上對比 > 7:1） */
+  --card: #fff8ec;
+  --field: #ffffff;
+  --field-line: #eadcc4;
+  --gold-1: #ffd45c;
+  --gold-2: #f5a623;
+  --gold-edge: #b86a00;
+  --night: #170d33;
+}
 
 html {
-  background: #170d33;
+  background: var(--night);
 }
 body {
   max-width: 600px;
   margin: auto;
   min-height: 100vh;
-  background: radial-gradient(ellipse at 50% 0, #5b3aa0 0, #2e1b5c 45%, #170d33 100%);
+  font-family: 'Nunito', Pretendard, sans-serif;
+  background: radial-gradient(ellipse at 50% 0, #5b3aa0 0, #2e1b5c 45%, var(--night) 100%);
   box-shadow: 0 0 60px rgba(0, 0, 0, .5);
 }
 
-/* 標題列 */
+/* 標題列（固定高度，字型載入時不跳動） */
 header {
-  background: #170d33;
+  background: var(--night);
   border-bottom: 0;
   box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
 }
@@ -29,10 +43,9 @@ h1::after {
   content: "GOLEM HERO COUPON";
   display: block;
   height: 52px;
-  line-height: 52px;
-  font: 800 23px 'Baloo 2', Pretendard, sans-serif;
-  letter-spacing: 1px;
-  color: #ffd45c;
+  font: 700 22px/52px 'Fredoka', Pretendard, sans-serif;
+  letter-spacing: 1.5px;
+  color: var(--gold-1);
   text-shadow: 0 2px 0 #5a3000;
 }
 
@@ -45,67 +58,95 @@ h1::after {
   width: 100%;
   height: auto;
   aspect-ratio: 1024 / 300; /* 先保留圖片高度，避免載入時版面跳動（換圖尺寸要改） */
-  border-radius: 16px;
+  border-radius: 20px;
   border: 0;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .5);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
 }
 
-/* 卡片 */
+/* 卡片：柔和立體（外陰影＋內側亮邊） */
 .policy_container {
-  margin: 20px 4% 30px;
-  padding: 24px 20px 20px;
-  background: #fff8ec;
+  margin: 20px 4% 32px;
+  padding: 24px 20px 22px;
+  background: var(--card);
   border: 0;
-  border-radius: 20px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .45);
+  border-radius: 24px;
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, .4),
+    inset 0 -4px 0 rgba(58, 31, 92, .08),
+    inset 0 2px 0 rgba(255, 255, 255, .9);
 }
+
+/* 輸入欄：上方加可見標籤（不只靠 placeholder） */
 .input_wrap {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 .input_wrap:first-child {
   margin-top: 0;
 }
+.input_wrap::before {
+  display: block;
+  margin: 0 0 6px 4px;
+  font: 700 14px/20px 'Nunito', Pretendard, sans-serif;
+  color: var(--ink);
+}
+.input_wrap:nth-child(1)::before { content: "UID"; }
+.input_wrap:nth-child(2)::before { content: "Coupon code"; }
+
 input,
 .input_wrap > input {
   box-sizing: border-box;
-  border-radius: 12px;
-  border: 2px solid #e9d6b0;
-  background: #fff;
-  font-size: 17px;
-  color: #3a1f5c;
+  height: 54px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 2px solid var(--field-line);
+  background: var(--field);
+  font: 600 17px 'Nunito', Pretendard, sans-serif;
+  color: var(--ink);
   outline: none;
-  transition: border-color .15s, box-shadow .15s;
+  box-shadow: inset 0 2px 4px rgba(58, 31, 92, .06);
+  transition: border-color .2s ease-out, box-shadow .2s ease-out;
 }
 .input_wrap > input::placeholder {
-  color: #a893bd;
+  color: #9c8bb0;
+  font-weight: 500;
 }
 .input_wrap > input:focus {
-  border-color: #f7b733;
-  box-shadow: 0 0 0 4px rgba(247, 183, 51, .25);
+  border-color: var(--gold-2);
+  box-shadow: 0 0 0 4px rgba(245, 166, 35, .22);
 }
 
-/* 按鈕 */
+/* 按鈕：金色、立體底邊、按下回饋 */
 .policy_container button,
 .modal_container button {
-  border-radius: 14px;
-  background: linear-gradient(#ffd45c, #f39c12) !important;
-  color: #3a1f5c !important;
-  font-family: 'Baloo 2', Pretendard, sans-serif;
-  font-weight: 800;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(var(--gold-1), var(--gold-2)) !important;
+  color: var(--ink) !important;
+  font-family: 'Fredoka', Pretendard, sans-serif;
+  font-weight: 700;
   letter-spacing: 1px;
-  box-shadow: 0 5px 0 #b86a00;
+  box-shadow: 0 5px 0 var(--gold-edge), 0 10px 18px rgba(184, 106, 0, .25);
   cursor: pointer;
-  transition: transform .08s, box-shadow .08s;
+  transition: transform .12s ease-out, box-shadow .12s ease-out, filter .2s ease-out;
 }
 .policy_container button {
   height: 58px;
-  margin-top: 20px;
-  font-size: 24px;
+  margin-top: 22px;
+  font-size: 23px;
+}
+.policy_container button:hover,
+.modal_container button:hover {
+  filter: brightness(1.05);
 }
 .policy_container button:active,
 .modal_container button:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 #b86a00;
+  box-shadow: 0 2px 0 var(--gold-edge), 0 4px 8px rgba(184, 106, 0, .2);
+}
+.policy_container button:focus-visible,
+.modal_container button:focus-visible {
+  outline: 3px solid #8b5cf6;
+  outline-offset: 3px;
 }
 
 /* 說明文字 */
@@ -114,9 +155,8 @@ input,
 }
 .extra_text p {
   margin: 0;
-  color: #5a4870;
-  font-size: 15px;
-  line-height: 26px;
+  color: var(--ink-soft);
+  font: 600 15px/24px 'Nunito', Pretendard, sans-serif;
   white-space: pre-line; /* 一載入就照 Content 的換行顯示，不等頁面程式轉換 */
 }
 
@@ -127,14 +167,14 @@ input,
   height: auto;
   aspect-ratio: 1024 / 300;
   margin: 20px auto 0;
-  border-radius: 14px;
+  border-radius: 16px;
 }
 
 /* 頁尾 */
 footer {
   border: 0;
   filter: invert(1);
-  opacity: .55;
+  opacity: .5;
 }
 
 /* 兌換成功／失敗視窗 */
@@ -142,21 +182,36 @@ footer {
   background: rgba(15, 8, 35, .7);
 }
 .modal_container {
-  max-width: 420px;
-  border-radius: 20px;
+  max-width: 400px;
   border: 0;
+  border-radius: 24px;
   overflow: hidden;
-  background: #fff8ec;
+  background: var(--card);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .45), inset 0 2px 0 rgba(255, 255, 255, .9);
 }
 .modal_header {
-  font-family: 'Baloo 2', Pretendard, sans-serif;
-  font-weight: 800;
+  font-family: 'Fredoka', Pretendard, sans-serif;
+  font-weight: 700;
   font-size: 22px;
-  color: #3a1f5c;
+  color: var(--ink);
 }
 .modal_content {
-  color: #5a4870;
+  font-family: 'Nunito', Pretendard, sans-serif;
+  color: var(--ink-soft);
+  line-height: 1.6;
 }
 .modal_container button {
-  font-size: 20px;
+  height: 50px;
+  font-size: 19px;
+}
+
+/* 系統設定「減少動態效果」時，取消按鈕位移與轉場 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+  .policy_container button:active,
+  .modal_container button:active {
+    transform: none;
+  }
 }

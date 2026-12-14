@@ -15,7 +15,7 @@ body {
 /* 標題列 */
 header {
   background: #170d33;
-  border-bottom: 3px solid #f7b733;
+  border-bottom: 0;
   box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
 }
 h1 {
@@ -38,8 +38,7 @@ h1::after {
   display: block;
   width: 100%;
   border-radius: 16px;
-  border: 3px solid #f7b733;
-  box-sizing: border-box;
+  border: 0;
   box-shadow: 0 12px 28px rgba(0, 0, 0, .5);
 }
 
@@ -48,7 +47,7 @@ h1::after {
   margin: 20px 4% 30px;
   padding: 24px 20px 20px;
   background: #fff8ec;
-  border: 3px solid #f7b733;
+  border: 0;
   border-radius: 20px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, .45);
 }
@@ -133,7 +132,7 @@ footer {
 .modal_container {
   max-width: 420px;
   border-radius: 20px;
-  border: 3px solid #f7b733;
+  border: 0;
   overflow: hidden;
   background: #fff8ec;
 }
